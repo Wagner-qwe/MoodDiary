@@ -1,20 +1,16 @@
-import hashlib
-import secrets
-from datetime import timedelta
-from django.utils import timezone
-from .models import PasswordReset
+from rest_framework import serializers
+from .models import Entry, Tag
 
-CODE_TTL_MINUTES = 30
+class TagSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Tag
+        fields = ['id', 'name']
 
-def create_reset_code(user):
-    # Генерация случайного кода
-    raw_code = secrets.token_urlsafe(32)
-    # Шифрование кода перед сохранением в БД
-    code_hash = hashlib.sha256(raw_code.encode('utf-8')).hexdigest()
+class EntrySerializer(serializers.ModelSerializer):
+    # Показываем теги в виде объектов, а не только их ID
+    tags = TagSerializer(many=True, read_only=True)
     
-    PasswordReset.objects.create(
-        user=user,
-        code_hash=code_hash,
-        expires_at=timezone.now() + timedelta(minutes=CODE_TTL_MINUTES),
-    )
-    return raw_code # Отправляется пользователю, в базе не хранится
+    class Meta:
+        model = Entry
+        fields = ['id', 'content', 'mood_score', 'ai_analysis', 'created_at', 'tags']
+        read_only_fields = ['id', 'created_at', 'ai_analysis']
