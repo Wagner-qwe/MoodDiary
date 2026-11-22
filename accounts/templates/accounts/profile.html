@@ -1,16 +1,21 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Профиль - MoodDiary</title>
-</head>
-<body>
+{% extends 'accounts/base.html' %}
+
+{% block title %}Профиль - MoodDiary{% endblock %}
+
+{% block content %}
     <h2>Личный кабинет</h2>
-    
     <p>Привет, <strong>{{ user.username }}</strong>!</p>
     <p>Твоя роль: {{ user.role }}</p>
     
     <hr>
+    
+    <nav>
+        <a href="{% url 'profile' %}" class="btn">Личный кабинет</a>
+        {% if user.role == 'admin' %}
+            <a href="{% url 'admin_dashboard' %}" class="btn" style="background-color: #dc2626;">Панель управления</a>
+        {% endif %}
+    </nav>
+    
+    <br>
     <a href="{% url 'logout' %}">Выйти из системы</a>
-</body>
-</html>
+{% endblock %}

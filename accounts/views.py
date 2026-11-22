@@ -3,6 +3,7 @@ import hashlib
 from smtplib import SMTPException
 from django.core.mail import send_mail
 from django.urls import reverse
+from .decorators import role_required
 from .models import User, PasswordResetToken
 from .forms import RegisterForm, LoginForm, ForgotPasswordForm, ResetPasswordForm
 from django.shortcuts import render, redirect
@@ -106,3 +107,10 @@ def reset_password_view(request, token):
     else:
         form = ResetPasswordForm()
     return render(request, 'accounts/reset_password.html', {'form': form})
+
+
+
+@role_required(['admin'])
+def admin_dashboard_view(request):
+    users = User.objects.all()
+    return render(request, 'accounts/admin_dashboard.html', {'users': users})

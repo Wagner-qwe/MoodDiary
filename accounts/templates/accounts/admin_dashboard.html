@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><title>Админ-панель</title></head>
+<body>
+    <h2>Панель управления</h2>
+    <p>Список пользователей:</p>
+    <ul>
+        {% for u in users %}
+            <li>{{ u.username }} ({{ u.role }})</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'profile' %}">Вернуться в профиль</a>
+</body>
+</html>

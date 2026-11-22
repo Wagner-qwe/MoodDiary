@@ -44,7 +44,7 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'templates'],
+        'DIRS': [],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -89,31 +89,29 @@ USE_TZ = True
 
 # Статические файлы и медиа
 STATIC_URL = 'static/'
-STATICFILES_DIRS = [BASE_DIR / 'static']
+STATICFILES_DIRS = [
+    BASE_DIR / "static",           # Если папка static в корне проекта
+    BASE_DIR / "core" / "static",  # Если папка static внутри core
+]
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
-# Тип первичного ключа по умолчанию
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# --- НАСТРОЙКИ ДЛЯ АУТЕНТИФИКАЦИИ (ТЕМА 6) ---
+# --- НАСТРОЙКИ АУТЕНТИФИКАЦИИ (ТЕМА 6) ---
 AUTH_USER_MODEL = 'accounts.User'
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'profile'
 LOGOUT_REDIRECT_URL = 'login'
 
-# --- НАСТРОЙКИ ДЛЯ ОТПРАВКИ ПОЧТЫ (ТЕМА 7) ---
-
-# Включаем реальную отправку через SMTP Gmail
-# --- Настройки для реальной отправки через Gmail ---
+# --- НАСТРОЙКИ ОТПРАВКИ ПОЧТЫ (ТЕМА 7) ---
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_USE_SSL = False
-
 EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER')
 EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD')
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
