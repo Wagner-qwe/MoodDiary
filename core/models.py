@@ -24,6 +24,8 @@ class Tag(models.Model):
 
     class Meta:
         db_table = 'tags'
+        verbose_name = 'Тег' # <--- Добавь эту строчку
+        verbose_name_plural = 'Теги' # <--- И эту
 
 class PasswordReset(models.Model):
     user = models.ForeignKey(
@@ -38,3 +40,6 @@ class PasswordReset(models.Model):
 
     class Meta:
         db_table = 'password_resets'
+
+
+#test

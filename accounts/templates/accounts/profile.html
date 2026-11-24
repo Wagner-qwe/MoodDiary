@@ -1,21 +1,22 @@
 {% extends 'accounts/base.html' %}
 
-{% block title %}Профиль - MoodDiary{% endblock %}
+{% block title %}Личный кабинет - MoodDiary{% endblock %}
 
 {% block content %}
     <h2>Личный кабинет</h2>
-    <p>Привет, <strong>{{ user.username }}</strong>!</p>
-    <p>Твоя роль: {{ user.role }}</p>
     
-    <hr>
+    <div style="margin-bottom: 20px;">
+        <p>Привет, <strong>{{ user.username }}</strong>!</p>
+        <p style="color: var(--text-muted);">Твоя роль: <span style="background: var(--bg-color); padding: 2px 8px; border-radius: 4px; font-size: 0.9em;">{{ user.role }}</span></p>
+    </div>
     
-    <nav>
-        <a href="{% url 'profile' %}" class="btn">Личный кабинет</a>
+    <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 20px 0;">
+    
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <a href="{% url 'profile' %}" class="btn">Мой профиль</a>
+        
         {% if user.role == 'admin' %}
-            <a href="{% url 'admin_dashboard' %}" class="btn" style="background-color: #dc2626;">Панель управления</a>
+            <a href="{% url 'admin_dashboard' %}" class="btn btn-danger">Панель управления</a>
         {% endif %}
-    </nav>
-    
-    <br>
-    <a href="{% url 'logout' %}">Выйти из системы</a>
+    </div>
 {% endblock %}

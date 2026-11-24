@@ -1,0 +1,17 @@
+{% extends 'accounts/base.html' %}
+
+{% block title %}Новая запись - MoodDiary{% endblock %}
+
+{% block content %}
+    <h2>Создать новую запись</h2>
+    
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn" style="width: 100%; margin-top: 10px;">Сохранить запись</button>
+    </form>
+    
+    <p style="text-align: center; margin-top: 20px; font-size: 0.9rem;">
+        <a href="{% url 'index' %}" style="color: var(--text-muted);">Вернуться на главную</a>
+    </p>
+{% endblock %}

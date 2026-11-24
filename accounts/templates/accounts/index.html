@@ -1,0 +1,44 @@
+{% extends 'accounts/base.html' %}
+
+{% block title %}Главная - MoodDiary{% endblock %}
+
+{% block content %}
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2>Твои записи</h2>
+        {% if user.is_authenticated %}
+            <a href="{% url 'create_entry' %}" class="btn">+ Новая запись</a>
+        {% endif %}
+    </div>
+
+    {% if not user.is_authenticated %}
+        <div style="text-align: center; padding: 40px 0;">
+            <h3>Добро пожаловать в MoodDiary!</h3>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">Войдите, чтобы начать вести свой дневник настроения.</p>
+            <a href="{% url 'login' %}" class="btn">Войти в систему</a>
+        </div>
+    {% elif not entries %}
+        <div style="text-align: center; padding: 40px 0;">
+            <p style="color: var(--text-muted); margin-bottom: 20px;">У тебя пока нет записей. Создай свою первую запись!</p>
+            <a href="{% url 'create_entry' %}" class="btn add-btn">Создать запись</a>
+        </div>
+    {% else %}
+        <div class="grid-container">
+            {% for entry in entries %}
+                <div class="entry-card">
+                    <div class="entry-header">
+                        <span>{{ entry.created_at|date:"d M Y, H:i" }}</span>
+                        <span class="mood-badge">Настроение: {{ entry.mood_score }}/10</span>
+                    </div>
+                    <div class="entry-content">
+                        {{ entry.content|truncatechars:150 }}
+                    </div>
+                    {% if entry.tags.all %}
+                        <div style="font-size: 0.8rem; color: var(--primary);">
+                            {% for tag in entry.tags.all %}#{{ tag.name }} {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}

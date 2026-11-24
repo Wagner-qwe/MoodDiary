@@ -47,7 +47,7 @@ TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
         'DIRS': [],
-        'APP_DIRS': True,
+        'APP_DIRS': True,  # <--- ВОТ ЭТА СТРОЧКА ДОЛЖНА БЫТЬ TRUE
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.debug',

@@ -1,122 +1,48 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}MoodDiary{% endblock %}</title>
-    
-    <style>
-        /* Встроенные стили (Темы 9, 10, 11) */
-        :root {
-            --primary-color: #2563eb;
-            --text-color: #1f2937;
-            --bg-color: #f9fafb;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            margin: 0;
-            line-height: 1.6;
-        }
-
-        header {
-            background-color: var(--primary-color);
-            color: white;
-            padding: 15px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        header h1 {
-            margin: 0;
-            font-size: 24px;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 15px;
-            font-weight: bold;
-        }
-
-        nav a:hover {
-            text-decoration: underline;
-        }
-
-        main {
-            max-width: 800px;
-            margin: 30px auto;
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-
-        footer {
-            text-align: center;
-            padding: 20px;
-            color: #6b7280;
-            margin-top: 40px;
-        }
-
-        .btn {
-            background-color: var(--primary-color);
-            color: white;
-            padding: 10px 20px;
-            border-radius: 5px;
-            text-decoration: none;
-            display: inline-block;
-            margin-top: 10px;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn:hover {
-            background-color: #1d4ed8;
-        }
-
-        /* Адаптивность для мобильных (Тема 10) */
-        @media (max-width: 600px) {
-            header {
-                flex-direction: column;
-                gap: 10px;
-            }
-            nav a {
-                display: block;
-                margin: 5px 0;
-            }
-            main {
-                margin: 10px;
-                padding: 15px;
-            }
-        }
-    </style>
+    <!-- Подключаем шрифт -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Подключаем внешний CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
     <header>
-        <h1>MoodDiary</h1>
-        <nav>
-            <a href="/">Главная</a>
-            {% if user.is_authenticated %}
-                <a href="{% url 'profile' %}">Личный кабинет</a>
-                <a href="{% url 'logout' %}">Выйти</a>
-            {% else %}
-                <a href="{% url 'login' %}">Вход</a>
-            {% endif %}
-        </nav>
+        <div class="header-content">
+            <h1><a href="/">MoodDiary</a></h1>
+            <nav>
+                <a href="/">Главная</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'profile' %}">Личный кабинет</a>
+                    <a href="{% url 'logout' %}" class="btn-logout">Выйти</a>
+                {% else %}
+                    <a href="{% url 'login' %}">Вход</a>
+                    <a href="{% url 'register' %}">Регистрация</a>
+                {% endif %}
+            </nav>
+        </div>
     </header>
 
-    <main>
-        {% block content %}
-        <!-- Сюда вставляется контент страниц -->
-        {% endblock %}
+    <main class="wide-container">
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <div class="card">
+            {% block content %}{% endblock %}
+        </div>
     </main>
 
     <footer>
-        <p>&copy; 2026 MoodDiary. Учебный проект.</p>
+        &copy; 2026 MoodDiary. Учебный проект.
     </footer>
 </body>
 </html>

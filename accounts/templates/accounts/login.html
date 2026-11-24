@@ -1,27 +1,33 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Вход - MoodDiary</title>
-</head>
-<body>
-    <h2>Вход в систему</h2>
-    
-    {% if messages %}
-        <ul>
-            {% for message in messages %}
-                <li style="color: red;">{{ message }}</li>
-            {% endfor %}
-        </ul>
-    {% endif %}
+{% extends 'accounts/base.html' %}
+{% block title %}Вход - MoodDiary{% endblock %}
 
+{% block content %}
+<style>
+    .auth-card { max-width: 500px; margin: 0 auto; padding: 40px; background: white; border-radius: 16px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1); }
+    .form-group { display: flex; flex-direction: column; margin-bottom: 25px; width: 100%; }
+    .form-group label { font-weight: 600; margin-bottom: 10px; font-size: 1rem; color: #1f2937; }
+    .form-control { width: 100% !important; padding: 16px 20px !important; font-size: 1.1rem !important; background-color: #f9fafb !important; border: 2px solid transparent !important; border-radius: 12px !important; transition: all 0.2s ease !important; box-sizing: border-box !important; }
+    .form-control:focus { outline: none !important; background-color: #ffffff !important; border-color: #4f46e5 !important; box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15) !important; }
+    .btn { width: 100% !important; padding: 16px !important; font-size: 1.1rem !important; border-radius: 12px !important; background-color: #4f46e5 !important; color: white !important; border: none !important; cursor: pointer !important; margin-top: 10px !important; }
+</style>
+
+<div class="auth-card">
+    <h2 style="text-align: center; margin-bottom: 30px; font-size: 1.8rem;">Вход в систему</h2>
     <form method="post">
         {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Войти</button>
+        <div class="form-group">
+            <label for="id_username">Имя пользователя или Email</label>
+            <input type="text" name="username" id="id_username" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="id_password">Пароль</label>
+            <input type="password" name="password" id="id_password" class="form-control" required>
+        </div>
+        <button type="submit" class="btn">Войти</button>
     </form>
-    
-    <p>Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a></p>
-    <p><a href="{% url 'forgot_password' %}">Забыли пароль?</a></p>
-</body>
-</html>
+    <div style="text-align: center; margin-top: 25px; font-size: 0.95rem;">
+        <p style="color: #6b7280; margin-bottom: 10px;">Нет аккаунта? <a href="{% url 'register' %}" style="color: #4f46e5; text-decoration: none; font-weight: 500;">Зарегистрироваться</a></p>
+        <p><a href="{% url 'forgot_password' %}" style="color: #4f46e5; text-decoration: none; font-weight: 500;">Забыли пароль?</a></p>
+    </div>
+</div>
+{% endblock %}
