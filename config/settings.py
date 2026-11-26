@@ -29,6 +29,8 @@ INSTALLED_APPS = [
     'accounts',   # Приложение для авторизации
     'rest_framework',          # Добавляем DRF
     'rest_framework_simplejwt', # Добавляем JWT
+    'ai_agent',
+    
 ]
 
 MIDDLEWARE = [
