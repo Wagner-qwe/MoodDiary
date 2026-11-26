@@ -1,0 +1,22 @@
+# Секреты
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.sqlite3
+
+# Виртуальное окружение
+venv/
+.venv/
+
+# Статика и медиа
+staticfiles/
+media/
+
+# Среда разработки
+.idea/
+.vscode/
+
+# Журналы
+*.log
